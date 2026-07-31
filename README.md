@@ -170,9 +170,11 @@ Per-example setup is documented in each example's own README; this page does not
 ├── README.md                            this page (English)
 ├── README.tr.md                         Turkish translation of this page
 ├── android-chat-example/                Kotlin + Jetpack Compose storefront
+│   ├── README.md / README.tr.md         setup and integration guide
 │   ├── loops.properties.template        copy to loops.properties and fill in
 │   └── app/google-services.json.sample  shape reference — never edit, replace wholesale
 └── ios-chat-example/                    Swift + SwiftUI storefront
+    ├── README.md / README.tr.md         setup and integration guide
     ├── LoopsConfig.plist.template       copy to "Chat Example/LoopsConfig.plist" and fill in
     └── GoogleService-Info.plist.sample  shape reference — never edit, replace wholesale
 ```

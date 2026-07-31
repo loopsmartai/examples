@@ -39,8 +39,8 @@ edilmiş: biri Android'de, biri iOS'ta; böylece iki entegrasyon yan yana okunab
 
 | Örnek | Platform | Dil / UI | Araçlar | SDK |
 | --- | --- | --- | --- | --- |
-| [android-chat-example](./android-chat-example/README.md) | Android, minSdk 24 (compileSdk 35) | Kotlin + Jetpack Compose | JDK 17, Android Studio Ladybug (2024.2.1) veya üstü — AGP 8.7.3 / Gradle 8.10.2 | `com.github.loopsmartai:loopsai-sdk-android` (Gradle, [JitPack](https://jitpack.io) üzerinden) |
-| [ios-chat-example](./ios-chat-example/README.md) | iOS 26.0+ | Swift + SwiftUI | **Xcode 26.4 veya üstü** | `LoopsAIChatSDK` (Swift Package Manager) |
+| [android-chat-example](./android-chat-example/README.tr.md) | Android, minSdk 24 (compileSdk 35) | Kotlin + Jetpack Compose | JDK 17, Android Studio Ladybug (2024.2.1) veya üstü — AGP 8.7.3 / Gradle 8.10.2 | `com.github.loopsmartai:loopsai-sdk-android` (Gradle, [JitPack](https://jitpack.io) üzerinden) |
+| [ios-chat-example](./ios-chat-example/README.tr.md) | iOS 26.0+ | Swift + SwiftUI | **Xcode 26.4 veya üstü** | `LoopsAIChatSDK` (Swift Package Manager) |
 
 iOS örneği Xcode 26.4+ ve iOS 26.0+ gerektirir, çünkü vitrin arayüzü yalnızca iOS 26'da bulunan
 SwiftUI API'lerini kullanır. Chat SDK'nın kendisi daha eski iOS sürümlerini destekler; desteklemeyen
@@ -97,10 +97,10 @@ Bu örneklerin gerektirdiği tek kimlik bilgisi aracı kimliğidir (agent id).
    edilmemelidir:
    - Android — `android-chat-example/loops.properties.template` dosyasını
      `android-chat-example/loops.properties` olarak kopyalayın, ardından `loops.agentId`'yi ayarlayın.
-     Bkz. [Configuration file](./android-chat-example/README.md#configuration-file).
+     Bkz. [Yapılandırma dosyası](./android-chat-example/README.tr.md#yapılandırma-dosyası).
    - iOS — `ios-chat-example/LoopsConfig.plist.template` dosyasını
      `ios-chat-example/Chat Example/LoopsConfig.plist` olarak kopyalayın, ardından `AGENT_ID`'yi
-     ayarlayın. Bkz. [Configuration file](./ios-chat-example/README.md#configuration-file).
+     ayarlayın. Bkz. [Yapılandırma dosyası](./ios-chat-example/README.tr.md#yapılandırma-dosyası).
 
 > ⚠️ **Aracı kimliğinizi `LoopsConfig.kt` veya `LoopsConfig.swift` içine yapıştırmayın.** Bu iki
 > kaynak dosya git tarafından takip edilir ve yalnızca hiçbir yapılandırma dosyası yokken
@@ -178,9 +178,11 @@ görmek için kendi ürünlerinizi kaydedin ya da kendi kataloğunuzu takın.
 ├── README.md                            bu sayfa (İngilizce)
 ├── README.tr.md                         bu sayfanın Türkçe çevirisi
 ├── android-chat-example/                Kotlin + Jetpack Compose mağazası
+│   ├── README.md / README.tr.md         kurulum ve entegrasyon rehberi
 │   ├── loops.properties.template        loops.properties olarak kopyalayıp doldurun
 │   └── app/google-services.json.sample  şekil referansı — asla düzenlemeyin, bütünüyle değiştirin
 └── ios-chat-example/                    Swift + SwiftUI mağazası
+    ├── README.md / README.tr.md         kurulum ve entegrasyon rehberi
     ├── LoopsConfig.plist.template       "Chat Example/LoopsConfig.plist" olarak kopyalayıp doldurun
     └── GoogleService-Info.plist.sample  şekil referansı — asla düzenlemeyin, bütünüyle değiştirin
 ```
