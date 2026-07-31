@@ -1,10 +1,39 @@
+<div align="center">
+
 # Loops AI Chat SDK — Examples
+
+**Runnable reference apps for embedding the Loops AI Chat SDK natively — Android and iOS**
+
+[![Android](https://img.shields.io/badge/Android-Kotlin%20%2B%20Jetpack%20Compose-3DDC84?logo=android&logoColor=white)](./android-chat-example)
+[![iOS](https://img.shields.io/badge/iOS-Swift%20%2B%20SwiftUI-000000?logo=apple&logoColor=white)](./ios-chat-example)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Docs](https://img.shields.io/badge/Docs-loopsai.com-6E56CF)](https://test-docs.loopsai.com/docs/integrations/sdks)
+
+**[English](./README.md)** · [Türkçe](./README.tr.md)
+
+</div>
 
 Loops AI is an AI shopping assistant for e-commerce: a conversational surface that answers product
 questions, runs virtual try-on and size suggestion, and searches your catalog in natural language.
 This repository holds the official, runnable reference apps that show how to embed the Loops AI Chat
 SDK in a native e-commerce app — the same fictional storefront ("AURA") built twice, on Android and
 on iOS, so the two integrations can be read side by side.
+
+<details>
+<summary><strong>Contents</strong></summary>
+
+- [Examples](#examples)
+- [Full SDK documentation](#full-sdk-documentation)
+- [What both examples demonstrate](#what-both-examples-demonstrate)
+- [Get an agent id](#get-an-agent-id)
+- [Before you run anything](#before-you-run-anything)
+  - [Running without an agent id](#running-without-an-agent-id)
+- [Repository layout](#repository-layout)
+- [License](#license)
+
+</details>
+
+---
 
 ## Examples
 
@@ -15,6 +44,8 @@ on iOS, so the two integrations can be read side by side.
 
 The iOS example requires Xcode 26.4+ and iOS 26.0+ because the showcase UI uses iOS 26-only SwiftUI
 APIs. The Chat SDK itself supports older iOS versions; only this demo app does not.
+
+---
 
 ## Full SDK documentation
 
@@ -32,6 +63,8 @@ per-platform quickstarts live in the docs:
 - iOS quickstart — [English](https://test-docs.loopsai.com/docs/integrations/sdks/ios/quickstart) ·
   [Türkçe](https://test-docs.loopsai.com/tr/docs/integrations/sdks/ios/quickstart)
 
+---
+
 ## What both examples demonstrate
 
 - Hosting the chat surface inside a native screen of your own app.
@@ -45,6 +78,8 @@ per-platform quickstarts live in the docs:
   same canonical envelope, through the same forwarding path.
 - A live in-app event inspector, so you can see every event without attaching a debugger.
 - Wiping all SDK state (conversation, cached identity) from the host app.
+
+---
 
 ## Get an agent id
 
@@ -71,6 +106,8 @@ server-side from that id.
 
 No account yet, or stuck? Talk to us at **[loopsai.com/contact-us](https://loopsai.com/contact-us)**
 or email **support@loopsai.com**.
+
+---
 
 ## Before you run anything
 
@@ -123,12 +160,15 @@ own products, or swap in your own catalog, to see them end to end.
 
 Per-example setup is documented in each example's own README; this page does not repeat it.
 
+---
+
 ## Repository layout
 
 ```
 .
 ├── LICENSE                              MIT — applies to the example code in this repository
-├── README.md                            this page
+├── README.md                            this page (English)
+├── README.tr.md                         Turkish translation of this page
 ├── android-chat-example/                Kotlin + Jetpack Compose storefront
 │   ├── loops.properties.template        copy to loops.properties and fill in
 │   └── app/google-services.json.sample  shape reference — never edit, replace wholesale
@@ -136,6 +176,8 @@ Per-example setup is documented in each example's own README; this page does not
     ├── LoopsConfig.plist.template       copy to "Chat Example/LoopsConfig.plist" and fill in
     └── GoogleService-Info.plist.sample  shape reference — never edit, replace wholesale
 ```
+
+---
 
 ## License
 
