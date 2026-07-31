@@ -1,0 +1,12 @@
+*.iml
+.gradle
+/local.properties
+local.properties
+loops.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/captures
+.kotlin/
+app/google-services.json

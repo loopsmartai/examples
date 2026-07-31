@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Android / Gradle
+.gradle/
+.kotlin/
+/build/
+build/
+local.properties
+captures/
+*.iml
+.idea/
+google-services.json
+
+# Xcode / Swift
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcuserdatad/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+.build/
+.swiftpm/
+GoogleService-Info.plist
+LoopsConfig.plist
+
+# Local E2E test flows (not shipped)
+.maestro/

@@ -1,0 +1,730 @@
+[
+  {
+    "code": "AURA-TOP-F01",
+    "name": "Linen Shirt",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F01.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F01.jpg"
+    ],
+    "price": 899,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F02",
+    "name": "Silk Blouse",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F02.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F02.jpg"
+    ],
+    "price": 1099,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F03",
+    "name": "Knit Sweater",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F03.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F03.jpg"
+    ],
+    "price": 1290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F04",
+    "name": "Cropped Tee",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F04.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F04.jpg"
+    ],
+    "price": 499,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F05",
+    "name": "Ribbed Cami",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F05.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F05.jpg"
+    ],
+    "price": 549,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-F01",
+    "name": "Pleated Skirt",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-F01.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-F01.jpg"
+    ],
+    "price": 1190,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-F02",
+    "name": "Wide-Leg Trousers",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-F02.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-F02.jpg"
+    ],
+    "price": 1390,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-F03",
+    "name": "Mom Jeans",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-F03.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-F03.jpg"
+    ],
+    "price": 1290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-F04",
+    "name": "Tailored Shorts",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-F04.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-F04.jpg"
+    ],
+    "price": 790,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-DRESS-F01",
+    "name": "Slip Dress",
+    "brand": "AURA",
+    "category": "dress",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-DRESS-F01.jpg",
+    "images": [
+      "/catalog/images/AURA-DRESS-F01.jpg"
+    ],
+    "price": 1490,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-DRESS-F02",
+    "name": "Midi Dress",
+    "brand": "AURA",
+    "category": "dress",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-DRESS-F02.jpg",
+    "images": [
+      "/catalog/images/AURA-DRESS-F02.jpg"
+    ],
+    "price": 1690,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-DRESS-F03",
+    "name": "Shirt Dress",
+    "brand": "AURA",
+    "category": "dress",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-DRESS-F03.jpg",
+    "images": [
+      "/catalog/images/AURA-DRESS-F03.jpg"
+    ],
+    "price": 1590,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-OUTERWEAR-F01",
+    "name": "Trench Coat",
+    "brand": "AURA",
+    "category": "outerwear",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-OUTERWEAR-F01.jpg",
+    "images": [
+      "/catalog/images/AURA-OUTERWEAR-F01.jpg"
+    ],
+    "price": 2890,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-OUTERWEAR-F02",
+    "name": "Oversized Blazer",
+    "brand": "AURA",
+    "category": "outerwear",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-OUTERWEAR-F02.jpg",
+    "images": [
+      "/catalog/images/AURA-OUTERWEAR-F02.jpg"
+    ],
+    "price": 2290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F01",
+    "name": "Ballet Flats",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F01.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F01.jpg"
+    ],
+    "price": 1190,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F02",
+    "name": "Ankle Boots",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F02.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F02.jpg"
+    ],
+    "price": 1990,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F06",
+    "name": "Beige Halter Tank",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F06.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F06.jpg"
+    ],
+    "price": 549,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F07",
+    "name": "Ecru Polo Tee",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F07.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F07.jpg"
+    ],
+    "price": 699,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F08",
+    "name": "Striped Blue Polo",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F08.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F08.jpg"
+    ],
+    "price": 749,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F09",
+    "name": "Knit Blue Polo",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F09.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F09.jpg"
+    ],
+    "price": 799,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-F10",
+    "name": "Pink Shirt",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-TOP-F10.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-F10.jpg"
+    ],
+    "price": 899,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-F05",
+    "name": "Light Wash Jeans",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-F05.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-F05.jpg"
+    ],
+    "price": 1290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-F06",
+    "name": "Brushed Mid Jeans",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-F06.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-F06.jpg"
+    ],
+    "price": 1390,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-F07",
+    "name": "Misty Blue Jeans",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-F07.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-F07.jpg"
+    ],
+    "price": 1290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F03",
+    "name": "Beige Casual Shoes",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F03.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F03.jpg"
+    ],
+    "price": 1290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F04",
+    "name": "Beige Sneakers",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F04.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F04.jpg"
+    ],
+    "price": 1490,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F05",
+    "name": "White Sneakers",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F05.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F05.jpg"
+    ],
+    "price": 1490,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F06",
+    "name": "White Sneakers II",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F06.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F06.jpg"
+    ],
+    "price": 1590,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F07",
+    "name": "Grey Sport Sneakers",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F07.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F07.jpg"
+    ],
+    "price": 1590,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F08",
+    "name": "Khaki Sneakers",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F08.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F08.jpg"
+    ],
+    "price": 1490,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F09",
+    "name": "Black Casual Shoes",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F09.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F09.jpg"
+    ],
+    "price": 1290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-F10",
+    "name": "Black Sneakers",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-F10.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-F10.jpg"
+    ],
+    "price": 1590,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-ACCESSORY-F01",
+    "name": "Beige Bag",
+    "brand": "AURA",
+    "category": "accessory",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-ACCESSORY-F01.jpg",
+    "images": [
+      "/catalog/images/AURA-ACCESSORY-F01.jpg"
+    ],
+    "price": 890,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-ACCESSORY-F02",
+    "name": "Navy Crossbody",
+    "brand": "AURA",
+    "category": "accessory",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-ACCESSORY-F02.jpg",
+    "images": [
+      "/catalog/images/AURA-ACCESSORY-F02.jpg"
+    ],
+    "price": 990,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-ACCESSORY-F03",
+    "name": "Straw Crossbody",
+    "brand": "AURA",
+    "category": "accessory",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-ACCESSORY-F03.jpg",
+    "images": [
+      "/catalog/images/AURA-ACCESSORY-F03.jpg"
+    ],
+    "price": 790,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-ACCESSORY-F04",
+    "name": "Yellow Bag",
+    "brand": "AURA",
+    "category": "accessory",
+    "gender": "female",
+    "baseImageUrl": "/catalog/images/AURA-ACCESSORY-F04.jpg",
+    "images": [
+      "/catalog/images/AURA-ACCESSORY-F04.jpg"
+    ],
+    "price": 850,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-M01",
+    "name": "Oxford Shirt",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-TOP-M01.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-M01.jpg"
+    ],
+    "price": 999,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-M02",
+    "name": "Crewneck Tee",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-TOP-M02.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-M02.jpg"
+    ],
+    "price": 449,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-M03",
+    "name": "Knit Sweater",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-TOP-M03.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-M03.jpg"
+    ],
+    "price": 1390,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-M04",
+    "name": "Polo Shirt",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-TOP-M04.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-M04.jpg"
+    ],
+    "price": 699,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-M05",
+    "name": "Sweatshirt",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-TOP-M05.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-M05.jpg"
+    ],
+    "price": 899,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-M01",
+    "name": "Chino Trousers",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-M01.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-M01.jpg"
+    ],
+    "price": 1190,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-M02",
+    "name": "Slim Jeans",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-M02.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-M02.jpg"
+    ],
+    "price": 1290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-BOTTOM-M03",
+    "name": "Linen Trousers",
+    "brand": "AURA",
+    "category": "bottom",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-BOTTOM-M03.jpg",
+    "images": [
+      "/catalog/images/AURA-BOTTOM-M03.jpg"
+    ],
+    "price": 1090,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-OUTERWEAR-M01",
+    "name": "Wool Coat",
+    "brand": "AURA",
+    "category": "outerwear",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-OUTERWEAR-M01.jpg",
+    "images": [
+      "/catalog/images/AURA-OUTERWEAR-M01.jpg"
+    ],
+    "price": 3290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-OUTERWEAR-M02",
+    "name": "Bomber Jacket",
+    "brand": "AURA",
+    "category": "outerwear",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-OUTERWEAR-M02.jpg",
+    "images": [
+      "/catalog/images/AURA-OUTERWEAR-M02.jpg"
+    ],
+    "price": 1990,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-OUTERWEAR-M03",
+    "name": "Tailored Blazer",
+    "brand": "AURA",
+    "category": "outerwear",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-OUTERWEAR-M03.jpg",
+    "images": [
+      "/catalog/images/AURA-OUTERWEAR-M03.jpg"
+    ],
+    "price": 2590,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-M01",
+    "name": "Leather Sneakers",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-M01.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-M01.jpg"
+    ],
+    "price": 1790,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-M02",
+    "name": "Chelsea Boots",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "male",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-M02.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-M02.jpg"
+    ],
+    "price": 2290,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-TOP-U01",
+    "name": "Crewneck Sweatshirt",
+    "brand": "AURA",
+    "category": "top",
+    "gender": "unisex",
+    "baseImageUrl": "/catalog/images/AURA-TOP-U01.jpg",
+    "images": [
+      "/catalog/images/AURA-TOP-U01.jpg"
+    ],
+    "price": 849,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-OUTERWEAR-U01",
+    "name": "Denim Jacket",
+    "brand": "AURA",
+    "category": "outerwear",
+    "gender": "unisex",
+    "baseImageUrl": "/catalog/images/AURA-OUTERWEAR-U01.jpg",
+    "images": [
+      "/catalog/images/AURA-OUTERWEAR-U01.jpg"
+    ],
+    "price": 1690,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-SHOES-U01",
+    "name": "White Sneakers",
+    "brand": "AURA",
+    "category": "shoes",
+    "gender": "unisex",
+    "baseImageUrl": "/catalog/images/AURA-SHOES-U01.jpg",
+    "images": [
+      "/catalog/images/AURA-SHOES-U01.jpg"
+    ],
+    "price": 1590,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-ACCESSORY-U01",
+    "name": "Leather Belt",
+    "brand": "AURA",
+    "category": "accessory",
+    "gender": "unisex",
+    "baseImageUrl": "/catalog/images/AURA-ACCESSORY-U01.jpg",
+    "images": [
+      "/catalog/images/AURA-ACCESSORY-U01.jpg"
+    ],
+    "price": 590,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-ACCESSORY-U02",
+    "name": "Sunglasses",
+    "brand": "AURA",
+    "category": "accessory",
+    "gender": "unisex",
+    "baseImageUrl": "/catalog/images/AURA-ACCESSORY-U02.jpg",
+    "images": [
+      "/catalog/images/AURA-ACCESSORY-U02.jpg"
+    ],
+    "price": 790,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-ACCESSORY-U03",
+    "name": "Baseball Cap",
+    "brand": "AURA",
+    "category": "accessory",
+    "gender": "unisex",
+    "baseImageUrl": "/catalog/images/AURA-ACCESSORY-U03.jpg",
+    "images": [
+      "/catalog/images/AURA-ACCESSORY-U03.jpg"
+    ],
+    "price": 450,
+    "currency": "TRY"
+  },
+  {
+    "code": "AURA-ACCESSORY-U04",
+    "name": "Tote Bag",
+    "brand": "AURA",
+    "category": "accessory",
+    "gender": "unisex",
+    "baseImageUrl": "/catalog/images/AURA-ACCESSORY-U04.jpg",
+    "images": [
+      "/catalog/images/AURA-ACCESSORY-U04.jpg"
+    ],
+    "price": 690,
+    "currency": "TRY"
+  }
+]

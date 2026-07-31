@@ -1,0 +1,13 @@
+.DS_Store
+xcuserdata/
+*.xcuserdatad/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+DerivedData/
+build/
+.build/
+.swiftpm/
+Chat Example/GoogleService-Info.plist
+Chat Example/LoopsConfig.plist
