@@ -8,14 +8,21 @@ struct ChatFAB: View {
     var action: () -> Void
 
     var body: some View {
-        Image(systemName: "sparkles")
+        let base = Image(systemName: "sparkles")
             .font(.title2.weight(.semibold))
             .foregroundStyle(BrandTheme.teal)
             .frame(width: 60, height: 60)
             .contentShape(Circle())
-            .glassEffect(.regular.interactive(), in: .circle)
-            .onTapGesture(perform: action)
-            .accessibilityLabel(appState.t("Ask the AI shopping assistant"))
+
+        Group {
+            if #available(iOS 26.0, *) {
+                base.glassEffect(.regular.interactive(), in: .circle)
+            } else {
+                base.background(.ultraThinMaterial, in: Circle())
+            }
+        }
+        .onTapGesture(perform: action)
+        .accessibilityLabel(appState.t("Ask the AI shopping assistant"))
     }
 }
 
