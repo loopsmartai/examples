@@ -11,6 +11,7 @@ struct SearchView: View {
     @Environment(AppState.self) private var appState
     @State private var query = ""
     @State private var chatRequest: ChatRequest?
+    @FocusState private var isSearchFieldFocused: Bool
 
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
@@ -34,6 +35,7 @@ struct SearchView: View {
                     .padding(.top, 8)
                     .padding(.bottom, 24)
                 }
+                .scrollDismissesKeyboard(.immediately)
             }
             .navigationTitle(appState.t("Search"))
             .navigationBarTitleDisplayMode(.inline)
@@ -48,9 +50,9 @@ struct SearchView: View {
             TextField(appState.t("Search AURA — or ask the AI"), text: $query)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
-            if !query.isEmpty {
-                askAIPill
-            }
+                .focused($isSearchFieldFocused)
+                .onSubmit { isSearchFieldFocused = false }
+            askAIPill
         }
         .padding(.leading, 14)
         .padding(.trailing, 8)
@@ -66,6 +68,7 @@ struct SearchView: View {
 
     private var askAIPill: some View {
         Button {
+            isSearchFieldFocused = false
             chatRequest = ChatRequest(intent: .search(query: query))
         } label: {
             HStack(spacing: 6) {
