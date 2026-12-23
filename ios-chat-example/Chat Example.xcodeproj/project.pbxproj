@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 110;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -26,10 +26,12 @@
 /* Begin PBXFrameworksBuildPhase section */
 		00D197C62F763E6F00DBCB57 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 				00440E732F7A4801004B593D /* LoopsAIChatSDK in Frameworks */,
 				AABBCC042F76400000000004 /* FirebaseAnalytics in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
@@ -62,6 +64,8 @@
 				00D197C72F763E6F00DBCB57 /* Resources */,
 			);
 			buildRules = (
+			);
+			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
 				00D197CB2F763E6F00DBCB57 /* Chat Example */,
@@ -104,7 +108,7 @@
 				AABBCC002F76400000000000 /* XCRemoteSwiftPackageReference "loopsai-sdk-ios" */,
 				AABBCC022F76400000000002 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
-			preferredProjectObjectVersion = 110;
+			preferredProjectObjectVersion = 77;
 			productRefGroup = 00D197CA2F763E6F00DBCB57 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -117,21 +121,25 @@
 /* Begin PBXResourcesBuildPhase section */
 		00D197C72F763E6F00DBCB57 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		00D197C52F763E6F00DBCB57 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		00D197D22F763E7000DBCB57 /* Debug configuration for PBXProject "Chat Example" */ = {
+		00D197D22F763E7000DBCB57 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -166,7 +174,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -195,7 +202,7 @@
 			};
 			name = Debug;
 		};
-		00D197D32F763E7000DBCB57 /* Release configuration for PBXProject "Chat Example" */ = {
+		00D197D32F763E7000DBCB57 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -230,7 +237,6 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -252,17 +258,21 @@
 			};
 			name = Release;
 		};
-		00D197D52F763E7000DBCB57 /* Debug configuration for PBXNativeTarget "Loops AI Showcase" */ = {
+		00D197D52F763E7000DBCB57 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Chat Example/Chat Example.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Allow camera access for Virtual Try-On.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Allow microphone access for voice chat.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Allow photo library access to upload your photo for Virtual Try-On.";
 				INFOPLIST_KEY_CFBundleDisplayName = "Loops AI Showcase";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.shopping";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -290,17 +300,21 @@
 			};
 			name = Debug;
 		};
-		00D197D62F763E7000DBCB57 /* Release configuration for PBXNativeTarget "Loops AI Showcase" */ = {
+		00D197D62F763E7000DBCB57 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Chat Example/Chat Example.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Allow camera access for Virtual Try-On.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Allow microphone access for voice chat.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Allow photo library access to upload your photo for Virtual Try-On.";
 				INFOPLIST_KEY_CFBundleDisplayName = "Loops AI Showcase";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.shopping";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -334,17 +348,19 @@
 		00D197C42F763E6F00DBCB57 /* Build configuration list for PBXProject "Chat Example" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				00D197D22F763E7000DBCB57 /* Debug configuration for PBXProject "Chat Example" */,
-				00D197D32F763E7000DBCB57 /* Release configuration for PBXProject "Chat Example" */,
+				00D197D22F763E7000DBCB57 /* Debug */,
+				00D197D32F763E7000DBCB57 /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		00D197D42F763E7000DBCB57 /* Build configuration list for PBXNativeTarget "Loops AI Showcase" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				00D197D52F763E7000DBCB57 /* Debug configuration for PBXNativeTarget "Loops AI Showcase" */,
-				00D197D62F763E7000DBCB57 /* Release configuration for PBXNativeTarget "Loops AI Showcase" */,
+				00D197D52F763E7000DBCB57 /* Debug */,
+				00D197D62F763E7000DBCB57 /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
@@ -355,7 +371,7 @@
 			repositoryURL = "https://github.com/loopsmartai/loopsai-sdk-ios.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.2;
+				minimumVersion = 1.5.0;
 			};
 		};
 		AABBCC022F76400000000002 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {

@@ -32,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,7 +46,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.loopsai.chat.LoopsAIChat
 import com.loopsai.chatexample.chat.ChatIntent
+import com.loopsai.chatexample.chat.LoopsConfig
 import com.loopsai.chatexample.chat.launchChat
 import com.loopsai.chatexample.components.BrandPrimaryButton
 import com.loopsai.chatexample.components.ProductImage
@@ -76,7 +79,23 @@ fun ProductDetailScreen(
     val context = LocalContext.current
     var selectedSize by remember { mutableStateOf<String?>(null) }
     var addedToBag by remember { mutableStateOf(false) }
+    var productQuestions by remember { mutableStateOf<List<String>>(emptyList()) }
+    var resolvedQuestionProduct by remember { mutableStateOf<Map<String, String>?>(null) }
     val related = remember(code) { Catalog.related(product) }
+
+    LaunchedEffect(product.code, AppState.locale, AppState.environment) {
+        productQuestions = emptyList()
+        resolvedQuestionProduct = null
+        LoopsAIChat.fetchProductQuestions(
+            agentId = LoopsConfig.AGENT_ID,
+            productCode = product.code,
+            locale = AppState.locale,
+            environment = LoopsConfig.environment(AppState.environment)
+        ) { result ->
+            productQuestions = result.questions
+            resolvedQuestionProduct = result.product
+        }
+    }
 
     Box(modifier.fillMaxSize()) {
         Column(
@@ -200,6 +219,41 @@ fun ProductDetailScreen(
                             Icon(Icons.Outlined.ChatBubbleOutline, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text("Ask about this product", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                        }
+                    }
+                    if (productQuestions.isNotEmpty()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                "Quick questions",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            productQuestions.forEach { question ->
+                                Surface(
+                                    onClick = {
+                                        launchChat(
+                                            context,
+                                            ChatIntent.AskProductQuestion(
+                                                question = question,
+                                                product = resolvedQuestionProduct ?: product.sdkProductContext
+                                            ),
+                                            seedProduct = product.sdkProductContext,
+                                            entryPoint = "showcase_pdp_question"
+                                        )
+                                    },
+                                    shape = RoundedCornerShape(BrandTheme.controlRadius),
+                                    color = MaterialTheme.colorScheme.surface,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        question,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.Medium,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }

@@ -1,8 +1,6 @@
 import Foundation
 import LoopsAIChatSDK
 
-/// Loops AI identifiers for the demo store. Only the agent id is required; the
-/// organization, enabled flows, and theme resolve server-side from it.
 enum LoopsConfig {
     static let placeholderAgentId = "YOUR_AGENT_ID"
 
@@ -10,8 +8,6 @@ enum LoopsConfig {
 
     static let chatHostURL = url("CHAT_HOST_URL")
 
-    /// Optional Loops AI analytics ingest endpoint. While `nil`, the sink is a
-    /// no-op and native commerce events still appear in Captured Events.
     static let analyticsSinkURL = url("ANALYTICS_SINK_URL")
 
     private static let values: [String: Any] = {
@@ -38,8 +34,6 @@ enum LoopsConfig {
     }
 }
 
-/// User-facing environment switch for demos (Profile tab). Maps to the SDK's
-/// `LoopsEnvironment`.
 enum DemoEnvironment: String, CaseIterable, Identifiable {
     case production
     case custom
@@ -56,7 +50,7 @@ enum DemoEnvironment: String, CaseIterable, Identifiable {
     var subtitle: String {
         switch self {
         case .production: return "chat.loopsai.com"
-        case .custom: return LoopsConfig.chatHostURL?.absoluteString ?? "—"
+        case .custom: return LoopsConfig.chatHostURL?.absoluteString ?? "-"
         }
     }
 

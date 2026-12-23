@@ -3,10 +3,10 @@ package com.loopsai.chatexample.model
 /**
  * A catalog product, decoded from bundled `assets/catalog/catalog.json`.
  *
- * Each `code` must match a product registered for the configured agent.
- * Pushing `code` to the agent via the SDK context API is enough for virtual
- * try-on / size / recommendations / search to resolve it. Mirror of the iOS
- * `Product`.
+ * Each `code` is already the `productsV2` doc id + VTO `productCode`, so the
+ * product is pre-registered on the Loops AI platform — pushing `code` to the
+ * agent via the SDK context API is enough for VTO / size / recs / search to
+ * resolve it. Mirror of the iOS `Product`.
  */
 data class Product(
     val code: String,

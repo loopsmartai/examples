@@ -9,6 +9,7 @@ import SwiftUI
 struct ProfileView: View {
     @Environment(AppState.self) private var appState
     @Environment(BagStore.self) private var bag
+    @Environment(CatalogStore.self) private var catalog
     @State private var chatRequest: ChatRequest?
     @State private var showResetConfirm = false
 
@@ -42,10 +43,55 @@ struct ProfileView: View {
                         .font(.caption)
                 }
 
+                Section(appState.t("Cart Scenarios")) {
+                    Picker(appState.t("Adapter behavior"), selection: $appState.cartScenario) {
+                        ForEach(CartScenario.allCases) { scenario in
+                            Text(scenario.title).tag(scenario)
+                        }
+                    }
+                    Text(appState.cartScenario.subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Button {
+                        bag.seedSampleItems(from: catalog)
+                    } label: {
+                        Label(appState.t("Pre-fill sample bag (2 items)"), systemImage: "bag.badge.plus")
+                    }
+                }
+
+                Section(appState.t("Chat Presentation")) {
+                    Picker(appState.t("Presentation"), selection: $appState.presentation) {
+                        ForEach(ChatPresentation.allCases) { Text(appState.t($0.title)).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                Section(appState.t("Testing")) {
+                    Button {
+                        chatRequest = TestScenario.all.first { $0.id == "sheet-lab" }?
+                            .request(sampleProduct: catalog.products.first)
+                    } label: {
+                        Label(appState.t("Sheet lab"), systemImage: "square.stack")
+                    }
+                    NavigationLink {
+                        TestScenariosView()
+                    } label: {
+                        LabeledContent(
+                            appState.t("Test Scenarios"),
+                            value: "\(TestScenario.all.filter { appState.testResult(for: $0) == .passed }.count)/\(TestScenario.all.count)"
+                        )
+                    }
+                }
+
                 Section(appState.t("Loops AI Agent")) {
                     LabeledContent(appState.t("Agent ID"), value: LoopsConfig.agentId)
                         .font(.caption.monospaced())
-                    Text(appState.t("Results resolve for products registered to your Loops AI agent."))
+                    LabeledContent(
+                        appState.t("Channel availability"),
+                        value: appState.isAgentAvailable.map { $0 ? appState.t("Active") : appState.t("Passive") } ?? appState.t("Checking...")
+                    )
+                    .font(.caption)
+                    Text(appState.t("Configure AGENT_ID in LoopsConfig.plist to connect your own Loops AI agent."))
                         .font(.caption).foregroundStyle(.secondary)
                 }
 
@@ -65,7 +111,7 @@ struct ProfileView: View {
 
                 Section {
                     Button {
-                        chatRequest = ChatRequest(intent: .open)
+                        chatRequest = ChatRequest(intent: .open, entryPoint: "showcase_profile")
                     } label: {
                         Label(appState.t("Open AI Assistant"), systemImage: "sparkles")
                     }
@@ -73,6 +119,9 @@ struct ProfileView: View {
             }
             .navigationTitle(appState.t("Profile"))
             .loopsChat(request: $chatRequest)
+            .task(id: appState.environment) {
+                appState.refreshAvailability()
+            }
             .alert(appState.t("Reset everything?"), isPresented: $showResetConfirm) {
                 Button(appState.t("Reset"), role: .destructive) {
                     appState.resetAllData(bag: bag)

@@ -1,8 +1,9 @@
 import SwiftUI
+import LoopsAIChatSDK
 
 /// Product detail page. The hub for SDK actions: every AI action presents the
-/// chat carrying this product as `productContext`. VTO / size / Q&A resolve for
-/// products registered for the configured agent.
+/// chat carrying this product as `productContext`. Because the product is
+/// pre-registered in `productsV2`, VTO / size / Q&A resolve with no extra wiring.
 struct ProductDetailView: View {
     let product: Product
 
@@ -12,6 +13,8 @@ struct ProductDetailView: View {
     @State private var selectedSize: String?
     @State private var chatRequest: ChatRequest?
     @State private var addedToBag = false
+    @State private var productQuestions: [String] = []
+    @State private var resolvedQuestionProduct: [String: String]?
 
     var body: some View {
         GeometryReader { proxy in
@@ -39,6 +42,16 @@ struct ProductDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
         .loopsChat(request: $chatRequest)
+        .task(id: "\(product.code)-\(appState.locale)-\(appState.environment.rawValue)") {
+            let result = await LoopsAIChat.fetchProductQuestions(
+                agentId: LoopsConfig.agentId,
+                productCode: product.code,
+                locale: appState.locale,
+                environment: appState.environment.sdkEnvironment
+            )
+            productQuestions = result.questions
+            resolvedQuestionProduct = result.product
+        }
     }
 
     // MARK: - Hero
@@ -125,6 +138,42 @@ struct ProductDetailView: View {
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: BrandTheme.controlRadius))
             }
             .buttonStyle(.plain)
+            if !productQuestions.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(appState.t("Quick questions"))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    ForEach(productQuestions, id: \.self) { question in
+                        Button {
+                            let payloadProduct = resolvedQuestionProduct ?? product.sdkProductContext
+                            let intentQuestion = LoopsProductQuestion(
+                                question: question,
+                                product: payloadProduct,
+                                source: .preset
+                            )
+                            chatRequest = ChatRequest(
+                                intent: .askProductQuestion(question: intentQuestion),
+                                product: product,
+                                entryPoint: "showcase_pdp_question"
+                            )
+                        } label: {
+                            HStack(spacing: 8) {
+                                Text(question)
+                                    .font(.caption.weight(.medium))
+                                    .multilineTextAlignment(.leading)
+                                Spacer(minLength: 4)
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 10)
+                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: BrandTheme.controlRadius))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
         }
         .padding(16)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: BrandTheme.cardRadius))

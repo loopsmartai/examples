@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// AURA / Loops AI brand language.
+/// AURA / LOOPS brand language, ported from `
 ///
 /// Design rule: the **content** layer is system-adaptive (auto
 /// light/dark via semantic colors + standard materials); the **mint→teal brand
@@ -9,7 +9,7 @@ import SwiftUI
 /// floating controls) per Apple HIG.
 enum BrandTheme {
 
-    // MARK: - Palette
+    // MARK: - Palette (mirrors globals.css `--brand-*`)
 
     /// Mint — gradient start (`--brand-grad-from`).
     static let mint = Color(hex: "87D7D7")
@@ -47,7 +47,8 @@ enum BrandTheme {
 
     // MARK: - Type
 
-    /// Brand display font. Native SF Pro (100% native, no bundled font).
+    /// Brand display font. Native SF Pro for now (100% native, no bundled font);
+    /// swap to bundled **Inter** later for full web parity — see PLAN open Q4.
     static func display(_ size: CGFloat, weight: Font.Weight = .semibold) -> Font {
         .system(size: size, weight: weight, design: .default)
     }

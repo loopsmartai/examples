@@ -38,12 +38,19 @@ object GoogleAnalyticsForwarder {
             if (key == KEY_EVENT || key == KEY_ECOMMERCE || key == KEY_SCHEMA_VERSION) return@forEach
             putScalar(bundle, key, payload.opt(key))
         }
-        payload.optJSONObject(KEY_ECOMMERCE)?.optJSONArray(KEY_ITEMS)?.let { items ->
-            val list = ArrayList<Bundle>(items.length())
-            for (index in 0 until items.length()) {
-                (items.opt(index) as? JSONObject)?.let { list.add(itemBundle(it)) }
+        payload.optJSONObject(KEY_ECOMMERCE)?.let { ecommerce ->
+            ecommerce.keys().forEach { key ->
+                if (!payload.has(key) && key != KEY_EVENT && key != KEY_SCHEMA_VERSION && key != KEY_ECOMMERCE && key != KEY_ITEMS) {
+                    putScalar(bundle, key, ecommerce.opt(key))
+                }
             }
-            bundle.putParcelableArrayList(FirebaseAnalytics.Param.ITEMS, list)
+            ecommerce.optJSONArray(KEY_ITEMS)?.let { items ->
+                val list = ArrayList<Bundle>(items.length())
+                for (index in 0 until items.length()) {
+                    (items.opt(index) as? JSONObject)?.let { list.add(itemBundle(it)) }
+                }
+                bundle.putParcelableArrayList(FirebaseAnalytics.Param.ITEMS, list)
+            }
         }
         return bundle
     }

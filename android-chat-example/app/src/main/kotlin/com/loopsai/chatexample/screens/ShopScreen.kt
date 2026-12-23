@@ -27,11 +27,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.loopsai.chatexample.components.BrandChip
 import com.loopsai.chatexample.components.ProductCard
+import com.loopsai.chatexample.components.quickAddToBag
 import com.loopsai.chatexample.components.categoryIcon
 import com.loopsai.chatexample.data.Catalog
 import com.loopsai.chatexample.model.Product
@@ -46,6 +48,7 @@ fun ShopScreen(
     onProductClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     var gender by remember { mutableStateOf<Product.Gender?>(Product.Gender.FEMALE) }
     var grid by remember { mutableStateOf(false) }
     val sections = remember(gender) { Catalog.sections(gender) }
@@ -104,7 +107,7 @@ fun ShopScreen(
                         horizontalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         items(items, key = { it.code }) { product ->
-                            ProductCard(product = product, onClick = { onProductClick(product.code) }, fixedWidth = 168.dp)
+                            ProductCard(product = product, onClick = { onProductClick(product.code) }, fixedWidth = 168.dp, onAddToBag = quickAddToBag(context, product))
                         }
                     }
                 }
@@ -117,7 +120,7 @@ fun ShopScreen(
                 ) {
                     pair.forEach { product ->
                         Box(Modifier.weight(1f)) {
-                            ProductCard(product = product, onClick = { onProductClick(product.code) }, fixedWidth = null)
+                            ProductCard(product = product, onClick = { onProductClick(product.code) }, fixedWidth = null, onAddToBag = quickAddToBag(context, product))
                         }
                     }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))

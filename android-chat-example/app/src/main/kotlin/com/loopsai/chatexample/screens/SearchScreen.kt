@@ -18,9 +18,14 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Cancel
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -31,16 +36,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import com.loopsai.chatexample.R
 import com.loopsai.chatexample.chat.ChatIntent
 import com.loopsai.chatexample.chat.launchChat
 import com.loopsai.chatexample.components.BrandChip
 import com.loopsai.chatexample.components.ProductCard
+import com.loopsai.chatexample.components.quickAddToBag
 import com.loopsai.chatexample.components.categoryIcon
 import com.loopsai.chatexample.data.Catalog
 import com.loopsai.chatexample.model.Product
@@ -48,8 +55,8 @@ import com.loopsai.chatexample.ui.theme.BrandTheme
 
 /**
  * Search tab: instant local catalog filtering, plus an AI Search entry point
- * inside the search field that hands the query to the agent via the SDK's AI
- * product search (`openWithSearch`). Mirror of the iOS `SearchView`.
+ * (Ask AI button inside the search field) that hands the query to the agent via
+ * the SDK (`openWithSearch`). Mirror of the iOS `SearchView`.
  */
 @Composable
 fun SearchScreen(
@@ -59,6 +66,7 @@ fun SearchScreen(
     val context = LocalContext.current
     var query by remember { mutableStateOf("") }
     val results = remember(query) { Catalog.search(query) }
+    val askAI = { if (query.isNotBlank()) launchChat(context, ChatIntent.Search(query.trim())) }
 
     Column(modifier.fillMaxSize()) {
         OutlinedTextField(
@@ -66,34 +74,19 @@ fun SearchScreen(
             onValueChange = { query = it },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
             trailingIcon = {
-                if (query.isNotBlank()) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .padding(end = 8.dp)
-                            .clip(CircleShape)
-                            .background(BrandTheme.gradient)
-                            .clickable { launchChat(context, ChatIntent.Search(query)) }
-                            .padding(horizontal = 12.dp, vertical = 7.dp)
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_sparkles_20),
-                            contentDescription = null,
-                            tint = BrandTheme.ink,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            "Ask AI",
-                            color = BrandTheme.ink,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Medium
-                        )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { query = "" }) {
+                            Icon(Icons.Filled.Cancel, contentDescription = "Clear", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
+                    AskAIButton(enabled = query.isNotBlank(), onClick = askAI)
                 }
             },
             placeholder = { Text("Search AURA — or ask the AI") },
             singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { askAI() }),
             shape = RoundedCornerShape(BrandTheme.controlRadius),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
         )
@@ -125,7 +118,7 @@ fun SearchScreen(
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         pair.forEach { product ->
                             Box(Modifier.weight(1f)) {
-                                ProductCard(product = product, onClick = { onProductClick(product.code) }, fixedWidth = null)
+                                ProductCard(product = product, onClick = { onProductClick(product.code) }, fixedWidth = null, onAddToBag = quickAddToBag(context, product))
                             }
                         }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
@@ -133,5 +126,23 @@ fun SearchScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun AskAIButton(enabled: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .padding(end = 6.dp)
+            .alpha(if (enabled) 1f else 0.45f)
+            .clip(CircleShape)
+            .background(BrandTheme.gradientHorizontal)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = BrandTheme.ink, modifier = Modifier.size(16.dp))
+        Text("Ask AI", color = BrandTheme.ink, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
     }
 }

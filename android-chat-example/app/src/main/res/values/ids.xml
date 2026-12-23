@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="chat_sheet_close">Close chat</string>
+    <item name="chat_container" type="id" />
 </resources>

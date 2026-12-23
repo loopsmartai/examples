@@ -1,14 +1,14 @@
 import SwiftUI
 
 /// Compact, glass debug panel overlaid on the chat surface. Shows the live
-/// canonical analytics events the SDK forwards via `didEmitAnalyticsEvent`
+/// Part A canonical analytics events the SDK forwards via `didEmitAnalyticsEvent`
 /// (channel `ios`). A sales/dev aid — proves analytics fire end-to-end.
 struct AnalyticsOverlayView: View {
     @Environment(AppState.self) private var appState
     @State private var expanded = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let content = VStack(alignment: .leading, spacing: 8) {
             header
             if expanded {
                 if appState.analytics.entries.isEmpty {
@@ -24,7 +24,14 @@ struct AnalyticsOverlayView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(.regular, in: .rect(cornerRadius: 16))
+
+        Group {
+            if #available(iOS 26.0, *) {
+                content.glassEffect(.regular, in: .rect(cornerRadius: 16))
+            } else {
+                content.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
+            }
+        }
     }
 
     private var header: some View {

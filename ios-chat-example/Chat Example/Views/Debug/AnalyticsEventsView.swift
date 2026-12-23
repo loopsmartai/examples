@@ -11,7 +11,7 @@ struct AnalyticsEventsView: View {
                 ContentUnavailableView(
                     appState.t("No events yet"),
                     systemImage: "wave.3.right",
-                    description: Text(appState.t("Open the assistant and interact — canonical events appear here as the SDK forwards them."))
+                    description: Text(appState.t("Open the assistant and interact — Part A canonical events appear here as the SDK forwards them."))
                 )
             } else {
                 ForEach(appState.analytics.entries) { entry in

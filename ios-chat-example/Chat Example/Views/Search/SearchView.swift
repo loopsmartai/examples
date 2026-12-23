@@ -1,14 +1,13 @@
 import SwiftUI
 
 /// Search tab. Local catalog filtering for instant results, plus an **AI Search**
-/// entry point inside the search field that hands the query to the agent via the
-/// SDK's `openWithSearch` (AI product search) — the native mirror of the web
-/// embed's "Ask AI" search-escalation button.
+/// entry point (toolbar button + inline banner) that hands the query to the agent
+/// via the SDK's `openWithSearch` (AI product search) — the native mirror of the
+/// web embed's "Ask AI" search-escalation button.
 struct SearchView: View {
-    @Binding var path: [Product]
-
     @Environment(CatalogStore.self) private var catalog
     @Environment(AppState.self) private var appState
+    @Environment(BagStore.self) private var bag
     @State private var query = ""
     @State private var chatRequest: ChatRequest?
 
@@ -16,68 +15,68 @@ struct SearchView: View {
 
     private var results: [Product] { catalog.search(query) }
 
+    private func quickAdd(_ product: Product) -> () -> Void {
+        {
+            bag.add(product, size: nil)
+            appState.trackAddToCart(product, size: nil)
+        }
+    }
+
     var body: some View {
-        NavigationStack(path: $path) {
-            VStack(spacing: 0) {
-                searchField
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        if query.isEmpty {
-                            suggestions
-                        } else if results.isEmpty {
-                            ContentUnavailableView.search(text: query)
-                                .padding(.top, 20)
-                        } else {
-                            resultsGrid
-                        }
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if !query.isEmpty {
+                        askAIBanner
                     }
-                    .padding(.top, 8)
-                    .padding(.bottom, 24)
+                    if query.isEmpty {
+                        suggestions
+                    } else if results.isEmpty {
+                        ContentUnavailableView.search(text: query)
+                            .padding(.top, 20)
+                    } else {
+                        resultsGrid
+                    }
                 }
+                .padding(.top, 8)
+                .padding(.bottom, 24)
             }
+            .scrollDismissesKeyboard(.immediately)
             .navigationTitle(appState.t("Search"))
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(
+                text: $query,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: Text(appState.t("Search AURA — or ask the AI"))
+            )
             .navigationDestination(for: Product.self) { ProductDetailView(product: $0) }
             .loopsChat(request: $chatRequest)
         }
     }
 
-    private var searchField: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField(appState.t("Search AURA — or ask the AI"), text: $query)
-                .autocorrectionDisabled()
-                .submitLabel(.search)
-            if !query.isEmpty {
-                askAIPill
-            }
-        }
-        .padding(.leading, 14)
-        .padding(.trailing, 8)
-        .padding(.vertical, 8)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: BrandTheme.controlRadius))
-        .overlay(
-            RoundedRectangle(cornerRadius: BrandTheme.controlRadius)
-                .strokeBorder(BrandTheme.teal.opacity(0.3), lineWidth: 1)
-        )
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
-    }
-
-    private var askAIPill: some View {
+    private var askAIBanner: some View {
         Button {
             chatRequest = ChatRequest(intent: .search(query: query))
         } label: {
-            HStack(spacing: 6) {
-                SparkleIcon(tint: BrandTheme.ink)
-                Text(appState.t("Ask AI")).font(.subheadline.weight(.medium))
+            HStack(spacing: 12) {
+                Image(systemName: "sparkles").font(.title3).foregroundStyle(BrandTheme.teal)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: String(format: appState.t("Ask AI to find \u{201C}%@\u{201D}"), query)).font(.subheadline.weight(.semibold))
+                    Text(appState.t("Smart search across the AURA catalog")).font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.secondary)
             }
-            .foregroundStyle(BrandTheme.ink)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 7)
-            .background(BrandTheme.gradient, in: Capsule())
+            .foregroundStyle(.primary)
+            .padding(14)
+            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: BrandTheme.controlRadius))
+            .overlay(
+                RoundedRectangle(cornerRadius: BrandTheme.controlRadius)
+                    .strokeBorder(BrandTheme.teal.opacity(0.3), lineWidth: 1)
+            )
         }
         .buttonStyle(.plain)
+        .padding(.horizontal, 16)
     }
 
     private var suggestions: some View {
@@ -99,7 +98,7 @@ struct SearchView: View {
     private var resultsGrid: some View {
         LazyVGrid(columns: columns, spacing: 22) {
             ForEach(results) { product in
-                NavigationLink(value: product) { ProductCard(product: product, fixedWidth: nil) }
+                ProductCard(product: product, fixedWidth: nil, onAddToBag: quickAdd(product))
                     .buttonStyle(.plain)
             }
         }
@@ -108,8 +107,7 @@ struct SearchView: View {
 }
 
 #Preview {
-    @Previewable @State var path: [Product] = []
-    SearchView(path: $path)
+    SearchView()
         .environment(CatalogStore())
         .environment(AppState())
         .tint(BrandTheme.teal)

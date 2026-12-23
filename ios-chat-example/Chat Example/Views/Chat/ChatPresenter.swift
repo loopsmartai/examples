@@ -8,22 +8,35 @@ struct ChatRequest: Identifiable {
     let intent: ChatIntent
     var product: Product? = nil
     var extraContext: [String: String]? = nil
+    var entryPoint: String? = nil
+    var presentation: ChatPresentation? = nil
+    var overrides = ChatConfigOverrides()
 }
 
-/// Presents the Loops AI SDK chat full-screen, building config from `AppState`,
-/// firing the request's intent on ready, and overlaying the analytics debug
-/// panel when enabled. Attach once near the tab root and drive via a binding.
+/// Presents the Loops AI SDK chat as a bottom sheet or full-screen cover
+/// (Profile → Chat Presentation), building config from `AppState`, firing the
+/// request's intent on ready, and overlaying the analytics debug panel when
+/// enabled. Attach once near the tab root and drive via a binding.
 struct ChatPresenterModifier: ViewModifier {
     @Binding var request: ChatRequest?
+    @Environment(AppState.self) private var appState
+
+    private func request(for presentation: ChatPresentation) -> Binding<ChatRequest?> {
+        Binding(
+            get: { request.flatMap { ($0.presentation ?? appState.presentation) == presentation ? $0 : nil } },
+            set: { if $0 == nil { request = nil } }
+        )
+    }
 
     func body(content: Content) -> some View {
         content
-            // The sheet's own header owns the close button (grabber + trailing X),
-            // so the SDK's native one stays off in config — one close affordance.
-            .sheet(item: $request) { request in
+            .sheet(item: request(for: .sheet)) { request in
                 LoopsChatScreen(request: request) { self.request = nil }
                     .presentationDetents([.large])
                     .presentationDragIndicator(.visible)
+            }
+            .fullScreenCover(item: request(for: .fullScreen)) { request in
+                LoopsChatScreen(request: request) { self.request = nil }
             }
     }
 }
@@ -40,48 +53,49 @@ private struct LoopsChatScreen: View {
     let request: ChatRequest
     let onClose: () -> Void
     @Environment(AppState.self) private var appState
+    @Environment(BagStore.self) private var bag
     @Environment(CatalogStore.self) private var catalog
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
-            LoopsChatContainer(
-                config: appState.chatConfig(product: request.product, extraContext: request.extraContext, fresh: request.intent.startsFresh),
-                intent: request.intent,
-                productContext: request.product?.sdkProductContext,
-                analytics: appState.analytics,
-                onProductLink: { appState.handleProductLink($0, catalog: catalog) },
-                onClose: onClose
-            )
-            // The header takes the top; the SDK view still extends under the bottom
-            // safe area so its input bar reaches the home-indicator edge.
-            .ignoresSafeArea(edges: .bottom)
-            .overlay(alignment: .top) {
-                if appState.showAnalyticsOverlay {
-                    AnalyticsOverlayView()
-                        .padding(.horizontal, 12)
-                        .padding(.top, 8)
+        LoopsChatContainer(
+            config: appState.chatConfig(
+                product: request.product,
+                extraContext: request.extraContext,
+                fresh: request.intent.startsFresh,
+                initialSearchQuery: request.intent.searchQuery,
+                productQuestion: request.intent.productQuestion,
+                entryPoint: request.entryPoint ?? request.intent.defaultEntryPoint,
+                overrides: request.overrides
+            ),
+            intent: request.intent,
+            productContext: request.product?.sdkProductContext,
+            analytics: appState.analytics,
+            bag: bag,
+            cartAdapter: appState.cartScenario == .handlerDetached
+                ? nil
+                : ShowcaseCartAdapter(bag: bag, catalog: catalog, scenarioProvider: { appState.cartScenario }),
+            onClose: onClose,
+            onCheckout: {
+                onClose()
+                appState.selectedTab = .bag
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                    appState.isCheckoutPresented = true
                 }
+            }
+        )
+        // Respect the TOP safe area so the chat header isn't flush against the
+        // sheet grabber / status bar (it looked cramped); still extend under the
+        // bottom so the input bar reaches the home-indicator edge.
+        .ignoresSafeArea(edges: .bottom)
+        .overlay(alignment: .top) {
+            if appState.showAnalyticsOverlay {
+                AnalyticsOverlayView()
+                    .padding(.horizontal, 12)
+                    .padding(.top, 8)
             }
         }
         .onAppear {
             appState.chatOpenedOnce = true
         }
-    }
-
-    private var header: some View {
-        HStack {
-            Spacer()
-            Button(action: onClose) {
-                Image(systemName: "xmark")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(appState.t("Close chat"))
-        }
-        .padding(.trailing, 4)
     }
 }
