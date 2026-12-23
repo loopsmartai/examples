@@ -5,45 +5,36 @@ import SwiftUI
 struct RootTabView: View {
     @Environment(AppState.self) private var appState
     @Environment(BagStore.self) private var bag
+    @Environment(CatalogStore.self) private var catalog
     @State private var chatRequest: ChatRequest?
-    @State private var selectedTab: TabID = .shop
-    @State private var shopPath: [Product] = []
-    @State private var searchPath: [Product] = []
 
     @State private var dragOffset: CGSize = .zero
     @State private var accumulatedOffset: CGSize = .zero
 
-    private enum TabID: Hashable { case shop, search, bag, profile }
-
-    private var isShowingProductDetail: Bool {
-        switch selectedTab {
-        case .shop: !shopPath.isEmpty
-        case .search: !searchPath.isEmpty
-        case .bag, .profile: false
-        }
-    }
-
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .bottomTrailing) {
-                TabView(selection: $selectedTab) {
-                    Tab(appState.t("Shop"), systemImage: "bag.fill", value: TabID.shop) {
-                        ShopHomeView(path: $shopPath)
+                TabView(selection: Binding(
+                    get: { appState.selectedTab },
+                    set: { appState.selectedTab = $0 }
+                )) {
+                    Tab(appState.t("Shop"), systemImage: "bag.fill", value: AppTab.shop) {
+                        ShopHomeView()
                     }
-                    Tab(appState.t("Search"), systemImage: "sparkle.magnifyingglass", value: TabID.search) {
-                        SearchView(path: $searchPath)
+                    Tab(appState.t("Search"), systemImage: "sparkle.magnifyingglass", value: AppTab.search) {
+                        SearchView()
                     }
-                    Tab(appState.t("Bag"), systemImage: "handbag.fill", value: TabID.bag) {
+                    Tab(appState.t("Bag"), systemImage: "handbag.fill", value: AppTab.bag) {
                         BagView()
                     }
                     .badge(bag.count)
-                    Tab(appState.t("Profile"), systemImage: "person.fill", value: TabID.profile) {
+                    Tab(appState.t("Profile"), systemImage: "person.fill", value: AppTab.profile) {
                         ProfileView()
                     }
                 }
 
-                if appState.chatOpenedOnce && chatRequest == nil && !isShowingProductDetail {
-                    ChatFAB { chatRequest = ChatRequest(intent: .open) }
+                if appState.chatOpenedOnce && chatRequest == nil {
+                    ChatFAB { chatRequest = ChatRequest(intent: .open, entryPoint: "showcase_fab") }
                         .offset(dragOffset)
                         .gesture(
                             DragGesture(minimumDistance: 5)
@@ -75,18 +66,21 @@ struct RootTabView: View {
         }
         .loopsChat(request: $chatRequest)
         .animation(.spring, value: appState.chatOpenedOnce)
+        .sheet(isPresented: Binding(
+            get: { appState.isCheckoutPresented },
+            set: { appState.isCheckoutPresented = $0 }
+        )) {
+            CheckoutSheetView()
+        }
         .onChange(of: appState.pendingDeepLink?.id) { _, _ in
             guard let link = appState.pendingDeepLink else { return }
+            let product = link.productCode.flatMap { catalog.product(code: $0) }
+            chatRequest = ChatRequest(
+                intent: .open,
+                product: product,
+                extraContext: link.queryParameters.isEmpty ? nil : link.queryParameters
+            )
             appState.pendingDeepLink = nil
-            if let product = link.product {
-                selectedTab = .shop
-                shopPath.append(product)
-            } else {
-                chatRequest = ChatRequest(
-                    intent: .open,
-                    extraContext: link.queryParameters.isEmpty ? nil : link.queryParameters
-                )
-            }
         }
     }
 }

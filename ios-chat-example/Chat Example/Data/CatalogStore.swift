@@ -47,17 +47,6 @@ final class CatalogStore {
         products.first { $0.code == code }
     }
 
-    func product(reference: String) -> Product? {
-        let needle = reference.lowercased()
-        return products.first { $0.code.lowercased() == needle || Self.slug($0.name) == needle }
-    }
-
-    private static func slug(_ name: String) -> String {
-        name.lowercased()
-            .replacingOccurrences(of: "[^a-z0-9]+", with: "-", options: .regularExpression)
-            .trimmingCharacters(in: CharacterSet(charactersIn: "-"))
-    }
-
     /// Local fuzzy search over name / category / brand (the in-app catalog filter).
     /// AI-powered search is delegated to the agent via the SDK (see SearchView).
     func search(_ query: String) -> [Product] {

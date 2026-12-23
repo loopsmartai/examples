@@ -1,10 +1,11 @@
 import Foundation
 import Observation
 
-/// Captures canonical analytics events delivered by the SDK
-/// (`loopsAIChat(_:didEmitAnalyticsEvent:)`) so the demo can show a live
-/// "events" debug overlay. The SDK dictates the payload — it delivers the
-/// canonical event as-is with `channel:"ios"`.
+/// Captures Part A canonical analytics events delivered by the SDK
+/// (`didEmitAnalyticsEvent`, so the demo can
+/// show a live "events" debug overlay. The SDK dictates the payload — it
+/// delivers the canonical event as-is with `channel:"ios"` (CONTRACT
+/// OPEN #2 resolved).
 @MainActor
 @Observable
 final class AnalyticsLog {

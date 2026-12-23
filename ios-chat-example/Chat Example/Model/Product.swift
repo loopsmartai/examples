@@ -2,9 +2,10 @@ import Foundation
 
 /// A catalog product, decoded from bundled `catalog.json`.
 ///
-/// Each `code` must match a product registered for the configured agent —
-/// pushing `code` to the agent via the SDK context API is then enough for
-/// VTO / size / recs / search to resolve it.
+/// The JSON is generated from `
+/// is **already** the `productsV2` doc id + VTO `productCode`, so the product is
+/// pre-registered on the Loops AI platform — pushing `code` to the agent via the
+/// SDK context API is enough for VTO / size / recs / search to resolve it.
 struct Product: Codable, Identifiable, Hashable {
     let code: String
     let name: String

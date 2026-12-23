@@ -2,10 +2,10 @@ import Foundation
 
 struct DeepLink: Identifiable, Equatable {
     let id = UUID()
-    let product: Product?
+    let productCode: String?
     let queryParameters: [String: String]
 
-    init?(url: URL, catalog: CatalogStore) {
+    init?(url: URL) {
         guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
 
         var parameters: [String: String] = [:]
@@ -15,7 +15,11 @@ struct DeepLink: Identifiable, Equatable {
         }
         queryParameters = parameters
 
-        let reference = components.path.split(separator: "/").last.map(String.init)
-        product = reference.flatMap { catalog.product(reference: $0) }
+        let segments = components.path.split(separator: "/").map(String.init)
+        if let index = segments.firstIndex(of: "products"), index + 1 < segments.count {
+            productCode = segments[index + 1]
+        } else {
+            productCode = parameters["productCode"]
+        }
     }
 }

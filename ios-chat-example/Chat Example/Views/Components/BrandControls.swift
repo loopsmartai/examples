@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Primary brand CTA — pill shape, mint→teal gradient, ink label.
-/// The single brand accent: gradient lives on the content/CTA layer.
+/// The single brand accent (PLAN §3): gradient lives on the content/CTA layer.
 struct BrandPrimaryButton: View {
     let title: String
     var systemImage: String? = nil

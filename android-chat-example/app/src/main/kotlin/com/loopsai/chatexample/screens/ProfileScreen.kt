@@ -2,6 +2,8 @@ package com.loopsai.chatexample.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +25,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,6 +42,12 @@ import com.loopsai.chatexample.chat.launchChat
 import com.loopsai.chatexample.components.BrandChip
 import com.loopsai.chatexample.data.AnalyticsLog
 import com.loopsai.chatexample.data.AppState
+import com.loopsai.chatexample.data.Catalog
+import com.loopsai.chatexample.data.ChatPresentation
+import com.loopsai.chatexample.data.TestResult
+import com.loopsai.chatexample.data.TestResults
+import com.loopsai.chatexample.data.TestScenario
+import com.loopsai.chatexample.data.Bag
 import androidx.compose.ui.platform.LocalContext
 import com.loopsai.chatexample.ui.theme.BrandTheme
 
@@ -47,13 +56,19 @@ import com.loopsai.chatexample.ui.theme.BrandTheme
  * developer controls. Feeds directly into the chat config. Mirror of the iOS
  * `ProfileView`.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProfileScreen(
     onOpenEvents: () -> Unit,
+    onOpenScenarios: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     var showResetConfirm by remember { mutableStateOf(false) }
+
+    LaunchedEffect(AppState.environment) {
+        AppState.refreshAvailability()
+    }
 
     Column(
         modifier
@@ -85,16 +100,93 @@ fun ProfileScreen(
         SectionCard("Environment") {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AppState.Env.entries.forEach { env ->
-                    BrandChip(env.title, selected = AppState.environment == env) { AppState.environment = env }
+                    BrandChip(env.title, selected = AppState.environment == env) { AppState.setEnvironment(context, env) }
                 }
             }
             Text(AppState.environment.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
+        SectionCard("Cart Scenarios") {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                AppState.CartScenario.entries.forEach { scenario ->
+                    BrandChip(scenario.title, selected = AppState.cartScenario == scenario) {
+                        AppState.cartScenario = scenario
+                    }
+                }
+            }
+            Text(
+                AppState.cartScenario.subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            TextButton(onClick = { Bag.seedSampleItems() }) {
+                Text("Pre-fill sample bag (2 items)")
+            }
+        }
+
+        SectionCard("Chat Presentation") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ChatPresentation.entries.forEach { style ->
+                    BrandChip(style.title, selected = AppState.presentation == style) { AppState.presentation = style }
+                }
+            }
+        }
+
+        SectionCard("Testing") {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Test Scenarios", style = MaterialTheme.typography.bodyMedium)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "${TestResults.count(TestResult.PASSED)}/${TestScenario.all.size}",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    TextButton(onClick = onOpenScenarios) {
+                        Text("Open")
+                        Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, modifier = Modifier.padding(start = 4.dp))
+                    }
+                }
+            }
+            HorizontalDivider()
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Sheet lab", style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = {
+                    TestScenario.all.firstOrNull { it.id == "sheet-lab" }?.let { scenario ->
+                        val product = Catalog.products.firstOrNull()
+                        launchChat(
+                            context,
+                            scenario.intent(product),
+                            seedProduct = scenario.seedProduct(product),
+                            presentation = scenario.presentation,
+                            overrides = scenario.overrides
+                        )
+                    }
+                }) { Text("Run") }
+            }
+        }
+
         SectionCard("Loops AI Agent") {
             LabeledValue("Agent ID", LoopsConfig.AGENT_ID)
+            LabeledValue(
+                "Channel availability",
+                when (AppState.isAgentAvailable) {
+                    true -> "Active"
+                    false -> "Passive"
+                    null -> "Checking..."
+                }
+            )
             Text(
-                "Product actions resolve against the products registered for this agent.",
+                "Configure loops.agentId in loops.properties to connect your own Loops AI agent.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -128,7 +220,7 @@ fun ProfileScreen(
         }
 
         com.loopsai.chatexample.components.BrandPrimaryButton(title = "Open AI Assistant", icon = Icons.Outlined.AutoAwesome, modifier = Modifier.fillMaxWidth()) {
-            launchChat(context, ChatIntent.Open)
+            launchChat(context, ChatIntent.Open, entryPoint = "showcase_profile")
         }
     }
 

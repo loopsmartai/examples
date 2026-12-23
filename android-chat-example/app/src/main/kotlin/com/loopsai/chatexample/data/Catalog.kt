@@ -1,7 +1,6 @@
 package com.loopsai.chatexample.data
 
 import android.content.Context
-import android.net.Uri
 import com.loopsai.chatexample.model.Product
 import org.json.JSONArray
 
@@ -66,13 +65,6 @@ object Catalog {
 
     fun product(code: String): Product? = products.firstOrNull { it.code == code }
 
-    fun productCodeForUrl(url: String): String? {
-        val segment = Uri.parse(url).lastPathSegment?.lowercase() ?: return null
-        return products.firstOrNull {
-            it.code.lowercase() == segment || slugify(it.name) == segment
-        }?.code
-    }
-
     /** Local fuzzy search over name / category / brand. */
     fun search(query: String): List<Product> {
         val q = query.trim().lowercase()
@@ -88,9 +80,4 @@ object Catalog {
     /** "You may also like" — same category, different product. */
     fun related(product: Product, limit: Int = 6): List<Product> =
         products.filter { it.category == product.category && it.code != product.code }.take(limit)
-
-    private val NON_SLUG_CHARS = Regex("[^a-z0-9]+")
-
-    private fun slugify(name: String): String =
-        name.lowercase().replace(NON_SLUG_CHARS, "-").trim('-')
 }

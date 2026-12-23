@@ -4,10 +4,9 @@ import SwiftUI
 /// (editorial) or a single vertical grid (browse). Opens PDP on tap and exposes
 /// the Liquid Glass "Ask AI" FAB.
 struct ShopHomeView: View {
-    @Binding var path: [Product]
-
     @Environment(CatalogStore.self) private var catalog
     @Environment(AppState.self) private var appState
+    @Environment(BagStore.self) private var bag
     @State private var gender: Product.Gender? = .female
     @State private var layout: Layout = .carousels
     @State private var chatRequest: ChatRequest?
@@ -16,8 +15,15 @@ struct ShopHomeView: View {
 
     private let gridColumns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
+    private func quickAdd(_ product: Product) -> () -> Void {
+        {
+            bag.add(product, size: nil)
+            appState.trackAddToCart(product, size: nil)
+        }
+    }
+
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationStack {
             ZStack(alignment: .bottomTrailing) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
@@ -68,8 +74,7 @@ struct ShopHomeView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: 14) {
                         ForEach(section.items) { product in
-                            NavigationLink(value: product) { ProductCard(product: product) }
-                                .buttonStyle(.plain)
+                            ProductCard(product: product, onAddToBag: quickAdd(product))
                         }
                     }
                     .padding(.horizontal, 16)
@@ -82,10 +87,7 @@ struct ShopHomeView: View {
     private var grid: some View {
         LazyVGrid(columns: gridColumns, spacing: 22) {
             ForEach(catalog.products(gender: gender)) { product in
-                NavigationLink(value: product) {
-                    ProductCard(product: product, fixedWidth: nil)
-                }
-                .buttonStyle(.plain)
+                ProductCard(product: product, fixedWidth: nil, onAddToBag: quickAdd(product))
             }
         }
         .padding(.horizontal, 16)
@@ -123,8 +125,7 @@ struct ShopHomeView: View {
 }
 
 #Preview {
-    @Previewable @State var path: [Product] = []
-    ShopHomeView(path: $path)
+    ShopHomeView()
         .environment(CatalogStore())
         .environment(BagStore())
         .environment(AppState())

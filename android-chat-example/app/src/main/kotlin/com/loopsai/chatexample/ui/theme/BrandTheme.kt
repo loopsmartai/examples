@@ -5,9 +5,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /**
- * AURA / Loops AI brand language, mirroring the iOS `BrandTheme`. The
- * mint→lime brand gradient is the single accent (primary CTAs, selected
- * states, badges); deep teal is the primary tint.
+ * AURA / Loops AI brand language, ported from the iOS `BrandTheme`
+ * (`
+ * single accent (primary CTAs, selected states, badges); deep teal is the
+ * primary tint.
  */
 object BrandTheme {
     val mint = Color(0xFF87D7D7)

@@ -2,16 +2,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
         android:allowBackup="false"
-        android:label="Chat Example"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:label="Loops AI Showcase"
         android:supportsRtl="true"
         android:theme="@style/Theme.ChatExample">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.ChatExample">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -21,6 +28,15 @@
 
         <activity
             android:name=".chat.ChatActivity"
+            android:theme="@style/Theme.ChatExample"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".chat.ChatSheetActivity"
+            android:theme="@style/Theme.ChatExample.Sheet" />
+
+        <activity
+            android:name=".screens.CheckoutActivity"
             android:theme="@style/Theme.ChatExample"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -101,15 +101,6 @@
       }
     },
     {
-      "identity" : "loopsai-sdk-ios",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/loopsmartai/loopsai-sdk-ios.git",
-      "state" : {
-        "revision" : "6d301f88a6e15c14755d4448e406833af11c28a7",
-        "version" : "1.0.2"
-      }
-    },
-    {
       "identity" : "nanopb",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/firebase/nanopb.git",

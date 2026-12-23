@@ -14,25 +14,58 @@ import org.json.JSONObject
 /**
  * App-wide demo state: environment, locale, user context, and commerce
  * analytics. Process singleton, Compose-observable. Mirror of the iOS
- * `AppState`.
+ * `AppState`. Defaults to Production per the demo brief (the AURA VTO agent
+ * resolves on `chat.loopsai.com`).
  */
 object AppState {
-    enum class Env(val title: String) {
-        PRODUCTION("Production"),
-        CUSTOM("Custom host");
-
-        val subtitle: String
-            get() = when (this) {
-                PRODUCTION -> "chat.loopsai.com"
-                CUSTOM -> LoopsConfig.chatHostUrl ?: "—"
-            }
+    enum class Env(val title: String, val subtitle: String) {
+        PRODUCTION("Production", "chat.loopsai.com"),
+        CUSTOM("Custom host", LoopsConfig.chatHostUrl ?: "-")
     }
 
-    var environment by mutableStateOf(if (LoopsConfig.chatHostUrl != null) Env.CUSTOM else Env.PRODUCTION)
+    enum class CartScenario(val title: String, val subtitle: String) {
+        NORMAL("Normal", "Standard cart rules (max 10/line, free shipping over 2,000 TRY)."),
+        SLOW_NETWORK("Slow (1.5s)", "Delays cart writes by 1.5s to test loading states and double-tap protection."),
+        OUT_OF_STOCK("Out of Stock", "Replies OUT_OF_STOCK on addToCart to verify sold-out feedback."),
+        LOW_STOCK_CAP("Max Qty (2)", "Caps quantity at 2 per line to trigger MAX_QUANTITY quickly."),
+        PRODUCT_UNAVAILABLE("Unavailable", "Replies PRODUCT_NOT_AVAILABLE on addToCart."),
+        HANDLER_DETACHED("No Handler", "Omits cartHandler to verify cart UI hides cleanly without broken buttons.")
+    }
+
+    var environment by mutableStateOf(Env.PRODUCTION)
+        private set
+
+    var cartScenario by mutableStateOf(CartScenario.NORMAL)
+
+    fun init(context: Context) {
+        val prefs = context.getSharedPreferences("loops_showcase_prefs", Context.MODE_PRIVATE)
+        val stored = prefs.getString("demo_environment", null)
+        environment = Env.entries.firstOrNull { it.name == stored } ?: Env.PRODUCTION
+    }
+
+    fun setEnvironment(context: Context, env: Env) {
+        environment = env
+        context.getSharedPreferences("loops_showcase_prefs", Context.MODE_PRIVATE)
+            .edit().putString("demo_environment", env.name).apply()
+    }
     var locale by mutableStateOf("en")
     var chatOpenedOnce by mutableStateOf(false)
+    var presentation by mutableStateOf(ChatPresentation.SHEET)
     var showAnalyticsOverlay by mutableStateOf(false)
-    var pendingProductCode by mutableStateOf<String?>(null)
+    var isAgentAvailable by mutableStateOf<Boolean?>(null)
+
+    fun refreshAvailability() {
+        val targetEnv = environment
+        isAgentAvailable = null
+        LoopsAIChat.fetchAvailability(
+            agentId = LoopsConfig.AGENT_ID,
+            environment = LoopsConfig.environment(targetEnv)
+        ) { available ->
+            if (environment == targetEnv) {
+                isAgentAvailable = available
+            }
+        }
+    }
 
     var userId by mutableStateOf("")
     var firstName by mutableStateOf("")
@@ -60,6 +93,7 @@ object AppState {
         firstName = ""
         email = ""
         showAnalyticsOverlay = false
+        cartScenario = CartScenario.NORMAL
         AnalyticsLog.clear()
         Bag.clear()
         LoopsAIChat.resetAllData(context)

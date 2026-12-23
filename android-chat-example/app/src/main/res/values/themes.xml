@@ -2,5 +2,9 @@
 <resources>
     <style name="Theme.ChatExample" parent="Theme.AppCompat.Light.NoActionBar" />
 
-    <style name="Theme.ChatExample.ChatSheet" parent="Theme.Material3.Light.BottomSheetDialog" />
+    <style name="Theme.ChatExample.Sheet">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

@@ -22,9 +22,14 @@ enum GoogleAnalyticsForwarder {
             if let string = value as? String { params[key] = string }
             else if let number = value as? NSNumber { params[key] = number }
         }
-        if let ecommerce = payload["ecommerce"] as? [String: Any],
-           let items = ecommerce["items"] as? [[String: Any]] {
-            params[AnalyticsParameterItems] = items.map(scalarFields)
+        if let ecommerce = payload["ecommerce"] as? [String: Any] {
+            for (key, value) in scalarFields(ecommerce)
+            where payload[key] == nil && key != "event" && key != "schema_version" && key != "ecommerce" && key != "items" {
+                params[key] = value
+            }
+            if let items = ecommerce["items"] as? [[String: Any]] {
+                params[AnalyticsParameterItems] = items.map(scalarFields)
+            }
         }
         return params
     }

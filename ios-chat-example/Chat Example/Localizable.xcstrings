@@ -65,6 +65,17 @@
         }
       }
     },
+    "AI product search" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zeka ürün araması"
+          }
+        }
+      }
+    },
     "AI Search" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -120,6 +131,17 @@
         }
       }
     },
+    "Ask about a product" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ürün hakkında sor"
+          }
+        }
+      }
+    },
     "Ask about this product" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -137,7 +159,18 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yapay Zekâya sor"
+            "value" : "Yapay Zekâya Sor"
+          }
+        }
+      }
+    },
+    "Ask AI to find “%@”" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” bulması için Yapay Zekâya sor"
           }
         }
       }
@@ -163,6 +196,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sepet"
+          }
+        }
+      }
+    },
+    "Bottom sheet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt sayfa"
           }
         }
       }
@@ -233,6 +277,28 @@
         }
       }
     },
+    "Chat covers the whole screen below the status bar with the same header. The close button dismisses it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sohbet durum çubuğunun altında tüm ekranı kaplar, header aynı kalır. Kapatma butonu kapatır."
+          }
+        }
+      }
+    },
+    "Chat Presentation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sohbet Görünümü"
+          }
+        }
+      }
+    },
     "Checkout" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -255,13 +321,24 @@
         }
       }
     },
-    "Close chat" : {
+    "Close button hidden" : {
       "extractionState" : "manual",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sohbeti kapat"
+            "value" : "Kapatma butonu gizli"
+          }
+        }
+      }
+    },
+    "Close button top-right, favorites 12 pt to its left, header icons vertically aligned with it. Swipe down or the close button dismisses." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapatma butonu sağ üstte, favoriler 12 pt solunda, header ikonları onunla aynı hizada. Aşağı kaydırma ya da kapatma butonu kapatır."
           }
         }
       }
@@ -273,6 +350,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alışverişe devam et"
+          }
+        }
+      }
+    },
+    "Custom header layout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel header yerleşimi"
           }
         }
       }
@@ -343,6 +431,28 @@
         }
       }
     },
+    "Failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaldı"
+          }
+        }
+      }
+    },
+    "Favorites then history on the left, only the cart on the right next to the close button." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solda önce favoriler sonra geçmiş, sağda kapatma butonunun yanında sadece sepet."
+          }
+        }
+      }
+    },
     "Find my size" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -376,6 +486,28 @@
         }
       }
     },
+    "Full screen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam ekran"
+          }
+        }
+      }
+    },
+    "Go to Product opens the product page in an in-app browser over the chat. Native product routing is not wired in this sample yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ürüne Git, ürün sayfasını sohbetin üstünde uygulama içi tarayıcıda açar. Native ürün yönlendirmesi bu örnekte henüz bağlı değil."
+          }
+        }
+      }
+    },
     "Grid view" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -383,6 +515,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Izgara görünümü"
+          }
+        }
+      }
+    },
+    "History, favorites, product details, cart and try-on screens keep the same header height and position. Panels show a dismiss chevron on the left and leave the close button area free." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçmiş, favoriler, ürün detayı, sepet ve deneme ekranlarında header yüksekliği ve konumu aynı kalır. Paneller solda aşağı ok gösterir, kapatma butonunun alanını boş bırakır."
           }
         }
       }
@@ -464,6 +607,17 @@
         }
       }
     },
+    "No native close button and no reserved gap: favorites sit at the right edge. Swipe down dismisses." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Native kapatma butonu ve ayrılmış boşluk yok: favoriler sağ kenarda. Aşağı kaydırma kapatır."
+          }
+        }
+      }
+    },
     "One Size" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -486,13 +640,35 @@
         }
       }
     },
-    "Open the assistant and interact — canonical events appear here as the SDK forwards them." : {
+    "Open as bottom sheet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt sayfa olarak aç"
+          }
+        }
+      }
+    },
+    "Open full screen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam ekran aç"
+          }
+        }
+      }
+    },
+    "Open the assistant and interact — Part A canonical events appear here as the SDK forwards them." : {
       "extractionState" : "stale",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asistanı açın ve etkileşime geçin — SDK bunları ilettikçe standart etkinlikler burada görünecektir."
+            "value" : "Asistanı açın ve etkileşime geçin — SDK bunları ilettikçe Kısım A standart etkinlikleri burada görünecektir."
           }
         }
       }
@@ -519,6 +695,17 @@
         }
       }
     },
+    "Organization" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Organizasyon"
+          }
+        }
+      }
+    },
     "Outerwear" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -530,6 +717,39 @@
         }
       }
     },
+    "Panels share the header" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paneller aynı header'ı kullanır"
+          }
+        }
+      }
+    },
+    "Passed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçti"
+          }
+        }
+      }
+    },
+    "Presentation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görünüm"
+          }
+        }
+      }
+    },
     "Price" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -537,6 +757,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fiyat"
+          }
+        }
+      }
+    },
+    "Product context" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ürün bağlamı"
+          }
+        }
+      }
+    },
+    "Product link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ürün linki"
           }
         }
       }
@@ -585,13 +827,57 @@
         }
       }
     },
-    "Results resolve for products registered to your Loops AI agent." : {
+    "Reset test results?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test sonuçları sıfırlansın mı?"
+          }
+        }
+      }
+    },
+    "Result" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonuç"
+          }
+        }
+      }
+    },
+    "Reuses the AURA VTO demo agent — the full catalog is pre-registered in productsV2." : {
       "extractionState" : "stale",
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sonuçlar, Loops AI temsilcinize kayıtlı ürünler için çözümlenir."
+            "value" : "AURA VTO demo temsilcisini kullanır — tüm katalog productsV2'de önceden kayıtlıdır."
+          }
+        }
+      }
+    },
+    "Run" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalıştır"
+          }
+        }
+      }
+    },
+    "Scenarios" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senaryolar"
           }
         }
       }
@@ -625,6 +911,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seçilen Beden"
+          }
+        }
+      }
+    },
+    "Sheet lab" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet lab"
           }
         }
       }
@@ -673,6 +970,39 @@
         }
       }
     },
+    "Size suggestion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beden önerisi"
+          }
+        }
+      }
+    },
+    "Smart search across the AURA catalog" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AURA kataloğunda akıllı arama"
+          }
+        }
+      }
+    },
+    "Starts a fresh conversation and shows product results for the query." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni bir sohbet başlatır ve sorgu için ürün sonuçlarını gösterir."
+          }
+        }
+      }
+    },
     "Subtotal" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -684,6 +1014,39 @@
         }
       }
     },
+    "Target" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hedef"
+          }
+        }
+      }
+    },
+    "Test Scenarios" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test Senaryoları"
+          }
+        }
+      }
+    },
+    "Testing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test"
+          }
+        }
+      }
+    },
     "Thank you! Your order is on its way." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -691,6 +1054,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teşekkürler! Siparişiniz yola çıktı."
+          }
+        }
+      }
+    },
+    "The assistant answers with the current product in context." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asistan mevcut ürünü bağlamda tutarak yanıt verir."
+          }
+        }
+      }
+    },
+    "The product card appears above the input. No message is sent automatically." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ürün kartı giriş alanının üstünde görünür. Otomatik mesaj gönderilmez."
+          }
+        }
+      }
+    },
+    "The size guidance flow starts for the product." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ürün için beden önerisi akışı başlar."
+          }
+        }
+      }
+    },
+    "The try-on flow opens for the product and every try-on screen keeps the shared header." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ürün için deneme akışı açılır ve tüm deneme ekranları ortak header'ı korur."
           }
         }
       }
@@ -739,6 +1146,17 @@
         }
       }
     },
+    "Untested" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test edilmedi"
+          }
+        }
+      }
+    },
     "User Context" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -768,6 +1186,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sanal Deneme"
+          }
+        }
+      }
+    },
+    "Virtual try-on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sanal deneme"
+          }
+        }
+      }
+    },
+    "Wider close button slot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha geniş kapatma butonu alanı"
+          }
+        }
+      }
+    },
+    "With closeButtonSlotWidth 56, favorites sit 20 pt further from the close button than the default." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "closeButtonSlotWidth 56 ile favoriler kapatma butonundan varsayılana göre 20 pt daha uzakta durur."
           }
         }
       }
